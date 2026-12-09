@@ -1,0 +1,2 @@
+{"name":"Habit Tracker","short_name":"Habits","display":"standalone","start_url":"./","scope":"./","background_color":"#0e1330","theme_color":"#0e1330",
+ "icons":[{"src":"apple-touch-icon.png","sizes":"180x180","type":"image/png"}]}
