@@ -423,6 +423,96 @@ dialog{background:var(--surface);border-color:var(--border)}
 #lvlDlg h2{background:none;color:var(--xp);-webkit-text-fill-color:var(--xp);font-family:var(--mono);letter-spacing:.04em}
 .banner{background:#1d1a12;border-color:#4a3c12}
 .xpfloat{font-family:var(--mono)}
+/* Week planner */
+.sweek{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:12px}
+.sday{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 2px;border-radius:12px;background:var(--surface);border:1px solid var(--border);color:var(--muted)}
+.sday strong{font-size:17px;color:var(--text)}
+.sday.today strong{color:var(--accent)}
+.sday.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+.sload{width:8px;height:34px;border-radius:4px;background:var(--empty);display:flex;align-items:flex-end;overflow:hidden}
+.sload i{display:block;width:100%;background:var(--accent);border-radius:4px}
+.sblk{display:flex;gap:10px;align-items:flex-start;padding:9px 10px;margin-bottom:6px;border-radius:12px;background:var(--surface-2);border-left:4px solid var(--hc)}
+.sblk.meet{background:color-mix(in srgb,var(--hc) 16%,var(--surface))}
+.sblk.done .stitle{text-decoration:line-through;opacity:.6}
+.sblk.clash{outline:2px dashed var(--danger);outline-offset:-2px}
+.sbody{cursor:pointer;min-width:0}
+.stime{font-size:12px;color:var(--muted);font-family:var(--mono,inherit)}
+.stitle{font-weight:600;font-size:15px;line-height:1.3;margin-top:1px}
+.sproj{font-size:12px;color:var(--hc);margin-top:2px}
+.sclash{color:var(--danger)}
+.sfree{display:flex;justify-content:space-between;width:100%;margin-bottom:6px;padding:8px 10px;border:1px dashed var(--border);background:transparent;color:var(--faint);font-size:12px;border-radius:12px}
+.sfree:hover{color:var(--accent);border-color:var(--accent)}
+.sproject{padding:8px 0;border-top:1px solid var(--border);cursor:pointer}
+.sproject:first-of-type{border-top:none}
+.sbar{height:7px;border-radius:4px;background:var(--empty);margin:6px 0 4px;overflow:hidden}
+.sbar i{display:block;height:100%;border-radius:4px}
+input[type=time]{font:inherit;font-size:16px;padding:7px 9px;border:1px solid var(--border);border-radius:8px;background:var(--bg);color:var(--text);min-width:0}
+/* ===== Calendar mode (Week + Overlap tabs): a paper planner, on purpose nothing like the gym clock ===== */
+.tabs button.caltab{color:#5eead4}
+.tabs button.caltab.first{margin-left:6px;box-shadow:-7px 0 0 -6px #2dd4bf}
+.tabs button.caltab[aria-selected="true"] .led{background:#2dd4bf;box-shadow:0 0 9px #2dd4bf}
+:root:root:root.planner{
+  --bg:#f3ede0; --surface:#fffaf0; --surface-2:#f1e9d8; --text:#1d2b2f; --muted:#6f6656; --faint:#a39a87;
+  --border:#e3d8c2; --accent:#0f766e; --accent-soft:#d5ece7; --danger:#c2410c; --good:#0f766e; --empty:#e9e0cc;
+  --led:#0f766e; --xp:#b45309; --shadow:0 1px 0 rgba(80,60,20,.06),0 6px 18px rgba(80,60,20,.07); color-scheme:light;
+}
+.planner body{background:var(--bg) radial-gradient(circle at 1px 1px,rgba(110,90,50,.13) 1px,transparent 0) 0 0/18px 18px}
+.planner .card{box-shadow:var(--shadow);border-radius:6px 18px 18px 6px;border-left:5px solid #0f766e}
+.planner .card h2,.planner .card h3{font:italic 600 20px/1.2 "New York","Iowan Old Style",Georgia,serif;letter-spacing:0;text-transform:none;color:var(--text)}
+.planner .daynav strong{font:italic 600 17px "New York",Georgia,serif;letter-spacing:.02em;color:#0f766e}
+.planner .daynav button{color:#0f766e}
+.planner .brand,.planner header .sub{color:#6f6656} .planner header .sub #todayLabel{color:#1d2b2f}
+.planner .brand .logo{background:#1d2b2f;border-color:#1d2b2f}
+.planner .tabs,.planner .tabs:is(*){background:#fffaf0;border-color:#e3d8c2}
+.planner .tabs button{color:#a39a87} .planner .tabs button.caltab{color:#0f766e}
+.planner .tabs button[aria-selected="true"]{color:#1d2b2f}
+.planner .tabs button[aria-selected="true"] .led{background:#0f766e;box-shadow:0 0 0 3px #d5ece7}
+.planner input[type=text],.planner input[type=number],.planner input[type=date],.planner input[type=time],.planner select{background:#fffdf7;color:var(--text);border-color:var(--border)}
+.planner button.primary{background:#0f766e;border-color:#0f766e;color:#fff}
+.planner button{background:var(--surface);color:var(--text);border-color:var(--border)}
+.planner button.ghost,.planner button.icon{background:transparent}
+.planner .sday{background:#fffaf0} .planner .sday.sel{border-color:#0f766e;box-shadow:0 0 0 1px #0f766e inset;background:#e6f3ef}
+.planner .sday.today strong{color:#c2410c}
+.planner .sload i{background:#0f766e}
+.planner .sblk{background:#fff;border:1px solid var(--border);border-left:5px solid var(--hc)}
+.planner .sblk.meet{background:color-mix(in srgb,var(--hc) 12%,#fff)}
+.planner .stitle{font-family:"New York",Georgia,serif;font-size:16px}
+.planner .sfree{border-color:#cfc3a8;color:#8b8169;background:repeating-linear-gradient(135deg,transparent 0 8px,rgba(15,118,110,.05) 8px 16px)}
+.planner .pill.accent{background:#d5ece7;color:#0f766e}
+.planner .toast{background:#1d2b2f;color:#fffaf0}
+.planner .check{border-color:var(--hc,#0f766e)} .planner .check.on{background:var(--hc,#0f766e)}
+/* Overlap tab */
+.ovitem{display:flex;gap:10px;padding:9px 10px;margin-bottom:6px;border-radius:10px;cursor:pointer;border:1px solid var(--border);background:var(--surface)}
+.ovitem.bad{border-left:4px solid #c2410c;background:#fdf0e8}
+.ovitem.warn{border-left:4px solid #b7791f;background:#fbf4e2}
+.ovitem.info{border-left:4px solid #0f766e;background:#ecf5f2}
+.ovico{font-size:18px;line-height:1.2}
+.ovt{font-weight:600;font-size:14px}
+.ovgrid{display:grid;grid-template-columns:18px repeat(7,minmax(0,1fr));gap:3px}
+.ovhrs{position:relative;font:10px var(--mono);color:var(--faint)}
+.ovhrs span{position:absolute;right:2px;transform:translateY(-50%)}
+.ovcol{min-width:0}
+.ovhead{display:flex;flex-direction:column;align-items:center;width:100%;padding:3px 0;border:none!important;background:transparent!important;font-size:11px;color:var(--muted);line-height:1.1}
+.ovhead b{font-size:15px;color:var(--text)}
+.ovcol.today .ovhead b{color:#c2410c} .ovcol.sel .ovhead{background:#e6f3ef!important;border-radius:8px}
+.ovtags{height:14px;font-size:10px;text-align:center;color:var(--muted);font-style:normal;white-space:nowrap;overflow:hidden}
+.ovtags i{font-style:normal;margin:0 1px}
+.ovday{position:relative;background:#fffdf7;border:1px solid var(--border);border-radius:6px;overflow:hidden}
+.ovline{position:absolute;left:0;right:0;border-top:1px dotted #e3d8c2}
+.ovnow{position:absolute;left:0;right:0;border-top:2px solid #c2410c;z-index:3}
+.ovb{position:absolute;border-radius:4px;background:color-mix(in srgb,var(--hc) 82%,#fff);color:#fff;font-size:9px;line-height:1.15;padding:2px 2px;overflow:hidden;cursor:pointer;z-index:1;border:1px solid rgba(255,255,255,.7)}
+.ovb span{display:block;overflow:hidden;overflow-wrap:anywhere;hyphens:auto}
+.planner #pairBanner{display:none}
+.ovb.meet{background:repeating-linear-gradient(135deg,var(--hc) 0 4px,color-mix(in srgb,var(--hc) 75%,#fff) 4px 8px)}
+.ovb.done{opacity:.4}
+.ovb.clash{outline:2px dashed #c2410c;outline-offset:-1px;z-index:2}
+.ovmat{border-collapse:collapse;width:100%;font-size:12px}
+.ovmat th,.ovmat td{padding:4px 2px;text-align:center;border-bottom:1px solid var(--border)}
+.ovmat thead th{color:var(--muted);font-weight:600} .ovmat thead th.today{color:#c2410c}
+.ovmat tbody th{text-align:left;font-weight:600;white-space:nowrap;padding-right:6px;max-width:120px;overflow:hidden;text-overflow:ellipsis}
+.ovmat tbody th i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
+.ovmat td span{display:block;border-radius:4px;color:#fff;font-size:10px;padding:3px 0;font-weight:600}
+.ovmat .ovtot th,.ovmat .ovtot td{color:var(--muted);border-bottom:none;font-weight:600}
 </style>
 </head>
 <body>
@@ -493,8 +583,8 @@ var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
    Every record has a `ts` (last change time). When two copies meet, the newer record wins.
    Deletions are remembered in `del` so they don't come back.
    ========================================================================= */
-var COLLS = ["habits","checkins","food","foodLib","logs","mind"];
-function blank(){ return { v:2, habits:{}, profile:null, week:null, checkins:{}, food:{}, foodLib:{}, logs:{}, mind:{}, del:{} }; }
+var COLLS = ["habits","checkins","food","foodLib","logs","mind","blocks"];
+function blank(){ return { v:2, habits:{}, profile:null, week:null, checkins:{}, food:{}, foodLib:{}, logs:{}, mind:{}, blocks:{}, del:{} }; }
 function isObj(o){ return o && typeof o === "object" && !Array.isArray(o); }
 function normHabit(h, id, order){
   var done = {};
@@ -532,7 +622,7 @@ function normalize(d){
   else if (isObj(d.habits)) Object.keys(d.habits).forEach(function(id){
     var h = d.habits[id]; if (h && typeof h.name === "string") s.habits[id] = normHabit(h, id, h.order);
   });
-  ["checkins","food","foodLib","logs","mind"].forEach(function(c){ if (isObj(d[c])) s[c] = JSON.parse(JSON.stringify(d[c])); });
+  ["checkins","food","foodLib","logs","mind","blocks"].forEach(function(c){ if (isObj(d[c])) s[c] = JSON.parse(JSON.stringify(d[c])); });
   if (isObj(d.profile)) s.profile = d.profile;
   if (isObj(d.week) && Array.isArray(d.week.days)) s.week = d.week;
   if (isObj(d.del)) s.del = d.del;
@@ -1021,11 +1111,13 @@ var TABS = [
   ["food","Food",'<path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 0-3 3-3 6s1 4 3 4v8"/>'],
   ["progress","Progress",'<path d="M4 19l5-6 4 3 7-9"/>'],
   ["plan","Plan",'<path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h3"/>'],
-  ["habits","Habits",'<circle cx="12" cy="12" r="8"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>']
+  ["habits","Habits",'<circle cx="12" cy="12" r="8"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>'],
+  ["week","Week",'',"caltab first"],
+  ["map","Overlap",'',"caltab"]
 ];
 function renderTabs(){
   $("tabs").innerHTML = TABS.map(function(t){
-    return '<button role="tab" data-act="tab" data-tab="' + t[0] + '" aria-selected="' + (ui.tab === t[0]) + '">' +
+    return '<button role="tab"' + (t[3] ? ' class="' + t[3] + '"' : "") + ' data-act="tab" data-tab="' + t[0] + '" aria-selected="' + (ui.tab === t[0]) + '">' +
       '<i class="led"></i>' + t[1] + '</button>';
   }).join("");
 }
@@ -1033,6 +1125,9 @@ function renderTabs(){
 var CHARTS = {};
 function render(){
   $("todayLabel").textContent = new Date().toLocaleDateString("en-GB", { weekday:"short", day:"numeric", month:"short" }).replace(",", "").toUpperCase();
+  var calMode = ui.tab === "week" || ui.tab === "map";
+  document.documentElement.classList.toggle("planner", calMode);
+  var tcm = document.querySelector('meta[name="theme-color"]'); if (tcm) tcm.setAttribute("content", calMode ? "#f3ede0" : "#0c0c0b");
   renderSyncLabel(); renderPairBanner(); renderTabs();
   CHARTS = {};
   CW = Math.round(Math.max(320, Math.min(720, ($("main").clientWidth || 640) - 30)));
@@ -1040,6 +1135,8 @@ function render(){
   var h = "";
   if (ui.tab === "rank") h = viewRank();
   else if (ui.tab === "today") h = viewToday();
+  else if (ui.tab === "week") h = viewWeek();
+  else if (ui.tab === "map") h = viewOverlap();
   else if (ui.tab === "train") h = viewTrain();
   else if (ui.tab === "food") h = viewFood();
   else if (ui.tab === "progress") h = viewProgress();
@@ -1128,6 +1225,7 @@ function dayCalc(k, hs, ft, T){
   var c = state.checkins[k];
   if (c){ if (c.kg != null) add(5, "Weigh-in", "⚖️", "#64748b", c.ts); if (c.front != null || c.mid != null) add(10, "Splits measured", "📏", "#a855f7", c.ts); }
   var m = state.mind[k]; if (m) add(5, "Mindset check-in", "🧠", "#22d3ee", m.ts);
+  dayBlocks(k).forEach(function(b){ if (b.done) add(10, b.title, "🗓️", projColor(b.proj), b.done); });
   var score = tasks ? done/tasks : 0, perfect = tasks >= 2 && done === tasks;
   if (perfect) add(50, "Perfect day", "💎", "#facc15", 0, { bonus:1 });
   return { xp:xp, items:items, tasks:tasks, done:done, score:score, perfect:perfect, ld:ld, ft:ft || { kcal:0, p:0, n:0 } };
@@ -1779,7 +1877,7 @@ function viewToday(){
           '<strong>' + (isToday ? "TODAY" : esc(fmtDate(k, { weekday:"short", month:"short", day:"numeric" }).toUpperCase())) + '</strong>' +
           '<button class="icon" data-act="day" data-d="1" aria-label="Next day"' + (k >= todayKey() ? " disabled" : "") + '>NEXT ›</button></div>';
   var R = roundsCard(k, d);
-  h += clockCard(G, k, d) + R.html + goButton(R) + lifeOsDayCard(k);
+  h += clockCard(G, k, d) + R.html + goButton(R) + planTodayCard(k) + lifeOsDayCard(k);
   if (!P()) return h + needProfile() + mindCard(k) + timelineCard(k, d);
   var pos = programPos(k);
   h += todayFoodCard(k);
@@ -2386,6 +2484,336 @@ function bestStreak(h){
   }
   return best;
 }
+/* =========================================================================
+   Week planner: time blocks for projects, meetings and life admin.
+   Blocks live in state.blocks (synced/merged like the other collections).
+   ========================================================================= */
+var SCH_START = 7*60, SCH_END = 23*60;   // the day we plan in: 07:00 - 23:00
+var KIND = { work:["Work","💻"], meet:["Meeting","🤝"], life:["Life","🏡"] };
+function toMin(t){ var m = /^(\d{1,2}):(\d{2})$/.exec(t || ""); return m ? (+m[1])*60 + (+m[2]) : null; }
+function fromMin(n){ n = Math.max(0, Math.min(24*60-1, Math.round(n))); return pad(Math.floor(n/60)) + ":" + pad(n%60); }
+function hrs(m){ var h = m/60; return (Math.round(h*10)/10) + "h"; }
+var PROJ_COLS = ["#7c3aed","#e0583a","#db2777","#0f766e","#d9a20b","#2563eb","#16a34a","#0891b2","#a16207","#be123c"];
+// Each project gets its own colour (by name order), so no two share one.
+function projColor(p){
+  if (!p) return "#64748b";
+  var names = {}; blockList().forEach(function(b){ if (b.proj) names[b.proj.toLowerCase()] = 1; });
+  var i = Object.keys(names).sort().indexOf(p.toLowerCase());
+  return i < 0 ? COLORS[Math.floor(hash01(p.toLowerCase())*COLORS.length) % COLORS.length] : PROJ_COLS[i % PROJ_COLS.length];
+}
+function blockList(){ return Object.keys(state.blocks).map(function(id){ return state.blocks[id]; }); }
+function dayBlocks(k){
+  return blockList().filter(function(b){ return b.date === k; })
+    .sort(function(a,b){ return toMin(a.start) - toMin(b.start) || (a.id < b.id ? -1 : 1); });
+}
+function bookedMin(k){ return dayBlocks(k).reduce(function(s,b){ return s + (+b.mins||0); }, 0); }
+function mondayOf(k){ var d = parseKey(k); return addDays(d, -((d.getDay()+6) % 7)); }
+// Free stretches of 30+ min between blocks (from "now" when it's today).
+function freeGaps(k){
+  var from = SCH_START;
+  if (k === todayKey()){ var n = new Date(); from = Math.max(from, Math.ceil((n.getHours()*60 + n.getMinutes())/15)*15); }
+  var gaps = [], cur = from;
+  dayBlocks(k).forEach(function(b){
+    var s = toMin(b.start), e = s + (+b.mins||0);
+    if (s - cur >= 30) gaps.push([cur, s]);
+    cur = Math.max(cur, e);
+  });
+  if (SCH_END - cur >= 30) gaps.push([cur, SCH_END]);
+  return gaps;
+}
+function clashes(k){
+  var out = {}, bs = dayBlocks(k);
+  for (var i = 0; i < bs.length; i++) for (var j = i+1; j < bs.length; j++){
+    var a = bs[i], b = bs[j];
+    if (toMin(b.start) < toMin(a.start) + (+a.mins||0)){ out[a.id] = 1; out[b.id] = 1; }
+  }
+  return out;
+}
+function trainNames(k){
+  var t = state.week ? state.week.days[parseKey(k).getDay()] : [];
+  return (t || []).filter(function(x){ return x !== "rest"; }).map(function(x){ return SESSIONS[x] ? SESSIONS[x].name : x; });
+}
+
+// One-time starter plan (week of 10 Dec 2026). Fixed ids, so it never doubles up.
+var SEED_KEY = "habitTracker.seed.week1";
+var SEED = [
+  ["s1","Finish Taka edits","Taka edits","2026-12-10","17:30",120,"work"],
+  ["s2","Send edits to Taka","Taka edits","2026-12-10","19:30",30,"work"],
+  ["s3","Prep notes for Luul meeting","Black Rhino × Luul","2026-12-10","20:30",60,"work"],
+  ["s4","Final run-through for Luul","Black Rhino × Luul","2026-12-11","09:00",60,"work"],
+  ["s5","Meeting with Luul (set real time)","Black Rhino × Luul","2026-12-11","11:00",90,"meet"],
+  ["s6","Blood bank: deep work","Blood bank","2026-12-11","14:00",180,"work"],
+  ["s7","Prep for Sonnet meeting","Sonnet venture","2026-12-11","19:00",60,"work"],
+  ["s8","Meeting with Sonnet (set real time)","Sonnet venture","2026-12-12","11:00",90,"meet"],
+  ["s9","Family album: gather & sort photos","Family photo album","2026-12-12","15:00",120,"life"],
+  ["s10","Blood bank: deep work","Blood bank","2026-12-13","10:00",180,"work"],
+  ["s11","Furniture proposal: articles + shoot plan draft","Furniture house proposal","2026-12-13","15:00",120,"work"],
+  ["s12","Blood bank: finish & deliver","Blood bank","2026-12-14","09:00",180,"work"],
+  ["s13","Furniture proposal: polish & send","Furniture house proposal","2026-12-14","14:00",90,"work"],
+  ["s14","Family album: pick the best & lay out","Family photo album","2026-12-15","18:00",120,"life"]
+];
+function seedWeek(){
+  if (lsGet(SEED_KEY)) return;
+  var t = now();
+  SEED.forEach(function(s){
+    var id = "seed-" + s[0];
+    if (state.blocks[id] || state.del["blocks:" + id]) return;
+    state.blocks[id] = { id:id, title:s[1], proj:s[2], date:s[3], start:s[4], mins:s[5], kind:s[6], done:0, ts:t };
+  });
+  lsSet(SEED_KEY, "1"); saveLocal();
+}
+
+function blockRow(b, cl, compact){
+  var c = projColor(b.proj), s = toMin(b.start), e = s + (+b.mins||0), on = !!b.done;
+  var hgt = compact ? "" : ";min-height:" + Math.max(48, Math.min(170, (+b.mins||0)*0.9)) + "px";
+  return '<div class="sblk' + (on ? " done" : "") + (cl ? " clash" : "") + (b.kind === "meet" ? " meet" : "") + '" style="--hc:' + c + hgt + '">' +
+    '<button class="check' + (on ? " on" : "") + '" data-act="bdone" data-id="' + b.id + '" aria-pressed="' + on + '" aria-label="Mark ' + esc(b.title) + ' done">' + CHECK + '</button>' +
+    '<div class="grow sbody" data-act="bedit" data-id="' + b.id + '" role="button" tabindex="0">' +
+      '<div class="stime">' + b.start + '–' + fromMin(e) + ' · ' + hrs(+b.mins||0) + (cl ? ' · <b class="sclash">clash</b>' : "") + '</div>' +
+      '<div class="stitle">' + (KIND[b.kind] ? KIND[b.kind][1] + " " : "") + esc(b.title) + '</div>' +
+      (b.proj ? '<div class="sproj">' + esc(b.proj) + '</div>' : "") +
+    '</div></div>';
+}
+
+function blockForm(){
+  var f = ui.schForm; if (!f) return "";
+  var b = f.id ? state.blocks[f.id] : null;
+  var v = b || { title:"", proj:f.proj || "", date:f.date, start:f.start || "09:00", mins:f.mins || 60, kind:"work" };
+  var projs = {}; blockList().forEach(function(x){ if (x.proj) projs[x.proj] = 1; });
+  var durs = [15,30,45,60,90,120,150,180,240,300];
+  if (durs.indexOf(+v.mins) < 0) durs.push(+v.mins), durs.sort(function(a,b){ return a-b; });
+  return '<div class="card" id="blockCard"><h3>' + (b ? "Edit block" : "New block") + '</h3>' +
+    '<form id="blockForm" autocomplete="off">' +
+    '<label class="f">What<input type="text" id="bTitle" maxlength="90" required value="' + esc(v.title) + '" placeholder="e.g. Blood bank: deep work"></label>' +
+    '<label class="f" style="margin-top:8px">Project<input type="text" id="bProj" list="projList" maxlength="50" value="' + esc(v.proj) + '" placeholder="Groups blocks for progress"></label>' +
+    '<datalist id="projList">' + Object.keys(projs).map(function(p){ return '<option value="' + esc(p) + '">'; }).join("") + '</datalist>' +
+    '<div class="grid2" style="margin-top:8px">' +
+      '<label class="f">Day<input type="date" id="bDate" required value="' + esc(v.date) + '"></label>' +
+      '<label class="f">Start<input type="time" id="bStart" required step="900" value="' + esc(v.start) + '"></label>' +
+      '<label class="f">Length<select id="bMins">' + durs.map(function(m){ return '<option value="' + m + '"' + (+v.mins === m ? " selected" : "") + '>' + (m < 60 ? m + " min" : hrs(m)) + '</option>'; }).join("") + '</select></label>' +
+      '<label class="f">Type<select id="bKind">' + Object.keys(KIND).map(function(x){ return '<option value="' + x + '"' + (v.kind === x ? " selected" : "") + '>' + KIND[x][1] + " " + KIND[x][0] + '</option>'; }).join("") + '</select></label>' +
+    '</div>' +
+    '<div class="row" style="margin-top:12px">' +
+      (b ? '<button type="button" class="ghost" data-act="bdel" data-id="' + b.id + '" style="color:var(--danger)">Delete</button>' +
+           '<button type="button" class="ghost" data-act="bpush" data-id="' + b.id + '">Push to next day</button>' : "") +
+      '<span class="grow"></span><button type="button" data-act="bcancel">Cancel</button><button type="submit" class="primary">Save</button>' +
+    '</div></form></div>';
+}
+
+function projectsCard(){
+  var P2 = {};
+  blockList().forEach(function(b){
+    var p = b.proj || "Other";
+    var x = P2[p] || (P2[p] = { n:0, d:0, m:0, md:0, next:null, last:null });
+    x.n++; x.m += +b.mins||0;
+    if (b.done){ x.d++; x.md += +b.mins||0; }
+    else if (!x.next || b.date + b.start < x.next.date + x.next.start) x.next = b;
+    if (!x.last || b.date > x.last) x.last = b.date;
+  });
+  var names = Object.keys(P2).sort(function(a,b){ var A = P2[a], B = P2[b];
+    var ad = A.d === A.n, bd = B.d === B.n; if (ad !== bd) return ad ? 1 : -1;
+    return (A.next ? A.next.date + A.next.start : "z") < (B.next ? B.next.date + B.next.start : "z") ? -1 : 1; });
+  if (!names.length) return "";
+  var tk = todayKey();
+  return '<div class="card"><h3>Projects</h3>' + names.map(function(p){
+    var x = P2[p], pct = x.m ? Math.round(x.md / x.m * 100) : 0, c = projColor(p === "Other" ? "" : p), finished = x.d === x.n;
+    var late = x.next && x.next.date < tk;
+    var meta = finished ? "Done ✓" : (late ? '<span style="color:var(--danger)">Behind: block from ' + esc(fmtDate(x.next.date)) + ' not ticked</span>' :
+      "Next: " + esc(fmtDate(x.next.date, { weekday:"short" })) + " " + x.next.start);
+    return '<div class="sproject" data-act="bproj" data-p="' + esc(p) + '" role="button" tabindex="0">' +
+      '<div class="row between"><strong style="font-size:14px">' + esc(p) + '</strong><span class="tiny muted">' + x.d + "/" + x.n + " blocks · " + hrs(x.md) + " of " + hrs(x.m) + '</span></div>' +
+      '<div class="sbar"><i style="width:' + pct + '%;background:' + c + '"></i></div>' +
+      '<div class="tiny muted">' + meta + " · due " + esc(fmtDate(x.last)) + '</div></div>';
+  }).join("") + '</div>';
+}
+
+function viewWeek(){
+  var k = ui.schDay || (ui.schDay = todayKey()), tk = todayKey(), mon = mondayOf(k);
+  var h = '<div class="daynav"><button class="icon" data-act="bweek" data-d="-7" aria-label="Previous week">‹ PREV</button>' +
+    '<strong>WEEK OF ' + esc(fmtDate(keyOf(mon), { day:"numeric", month:"short" }).toUpperCase()) + '</strong>' +
+    '<button class="icon" data-act="bweek" data-d="7" aria-label="Next week">NEXT ›</button></div>';
+  // Week strip: how full each day is
+  var tot = 0, totD = 0;
+  h += '<div class="sweek">';
+  for (var i = 0; i < 7; i++){
+    var dk = keyOf(addDays(mon, i)), bs = dayBlocks(dk), bm = bookedMin(dk), pct = Math.min(100, Math.round(bm / (10*60) * 100));
+    var meet = bs.some(function(b){ return b.kind === "meet"; }), allDone = bs.length && bs.every(function(b){ return b.done; });
+    tot += bs.length; totD += bs.filter(function(b){ return b.done; }).length;
+    h += '<button class="sday' + (dk === k ? " sel" : "") + (dk === tk ? " today" : "") + '" data-act="bday" data-k="' + dk + '" aria-pressed="' + (dk === k) + '">' +
+      '<span class="tiny">' + DOW[parseKey(dk).getDay()] + '</span><strong>' + parseKey(dk).getDate() + '</strong>' +
+      '<span class="sload"><i style="height:' + pct + '%"></i></span>' +
+      '<span class="tiny">' + (bm ? hrs(bm) : "–") + (meet ? " 🤝" : "") + (allDone ? " ✓" : "") + '</span></button>';
+  }
+  h += '</div>';
+  if (tot) h += '<div class="tiny muted" style="margin:-4px 2px 10px">' + totD + " of " + tot + ' blocks done this week · bar = hours booked (full at 10h)</div>';
+
+  h += blockForm();
+
+  // The chosen day: blocks with free gaps between them
+  var bs = dayBlocks(k), cl = clashes(k), gaps = freeGaps(k), free = gaps.reduce(function(s,g){ return s + g[1]-g[0]; }, 0);
+  var tr = trainNames(k);
+  h += '<div class="card"><div class="row between"><h3 style="margin:0">' + esc(fmtDate(k, { weekday:"long", day:"numeric", month:"short" })) + '</h3>' +
+    '<button class="small primary" data-act="bnew" data-k="' + k + '">+ Block</button></div>' +
+    '<div class="tiny muted" style="margin:4px 0 10px">' + hrs(bookedMin(k)) + " booked · " + hrs(free) + " free (7am–11pm)" +
+    (tr.length ? ' · <span class="pill accent">Train: ' + esc(tr.join(", ")) + '</span>' : "") + '</div>';
+  var items = bs.map(function(b){ return { t:toMin(b.start), b:b }; }).concat(gaps.map(function(g){ return { t:g[0], g:g }; }))
+    .sort(function(a,b){ return a.t - b.t || (a.g ? 1 : -1); });
+  if (!items.length) h += '<div class="small muted">Nothing left to plan today.</div>';
+  items.forEach(function(it){
+    if (it.b) h += blockRow(it.b, cl[it.b.id]);
+    else h += '<button class="sfree" data-act="bnew" data-k="' + k + '" data-s="' + fromMin(it.g[0]) + '" data-m="' + Math.min(120, it.g[1]-it.g[0]) + '">' +
+      '<span>' + fromMin(it.g[0]) + '–' + fromMin(it.g[1]) + '</span><span>Free ' + hrs(it.g[1]-it.g[0]) + ' · tap to fill</span></button>';
+  });
+  h += '</div>';
+  h += projectsCard();
+  return h;
+}
+
+// Small "Today's plan" card for the Today tab
+function planTodayCard(k){
+  var bs = dayBlocks(k); if (!bs.length) return "";
+  var cl = clashes(k), d = bs.filter(function(b){ return b.done; }).length;
+  return '<div class="card"><div class="row between"><h3 style="margin:0">Time blocks · ' + d + "/" + bs.length + '</h3>' +
+    '<button class="small ghost" data-act="bopen" data-k="' + k + '">Week ›</button></div><div style="margin-top:8px">' +
+    bs.map(function(b){ return blockRow(b, cl[b.id], true); }).join("") + '</div></div>';
+}
+
+function saveBlockForm(){
+  var f = ui.schForm, title = $("bTitle").value.trim(), date = $("bDate").value, start = $("bStart").value;
+  if (!title) return $("bTitle").focus();
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || toMin(start) == null) return toast("Pick a day and start time");
+  var id = (f && f.id) || uid(), old = state.blocks[id] || {};
+  state.blocks[id] = { id:id, title:title.slice(0,90), proj:$("bProj").value.trim().slice(0,50), date:date, start:fromMin(toMin(start)),
+    mins:+$("bMins").value || 60, kind:$("bKind").value, done:old.done || 0, ts:now() };
+  ui.schForm = null; ui.schDay = date; save(); render(); toast("Saved");
+}
+
+function blockClick(a, d, el){
+  if (a === "bday"){ ui.schDay = d.k; ui.schForm = null; render(); return true; }
+  if (a === "bweek"){ ui.schDay = addDaysKey(ui.schDay || todayKey(), +d.d); ui.schForm = null; render(); return true; }
+  if (a === "bopen"){ ui.schDay = d.k; setTab("week"); return true; }
+  if (a === "bnew"){ ui.schForm = { date:d.k, start:d.s || null, mins:+d.m || 60 }; if (ui.tab !== "week"){ ui.schDay = d.k; setTab("week"); } else render(); var c = $("blockCard"); if (c) c.scrollIntoView({ behavior:"smooth", block:"start" }); var t = $("bTitle"); if (t) setTimeout(function(){ t.focus(); }, 300); return true; }
+  if (a === "bedit"){ var b0 = state.blocks[d.id]; if (!b0) return true; ui.schForm = { id:d.id }; ui.schDay = b0.date; if (ui.tab !== "week") setTab("week"); else render(); var c2 = $("blockCard"); if (c2) c2.scrollIntoView({ behavior:"smooth", block:"start" }); return true; }
+  if (a === "bcancel"){ ui.schForm = null; render(); return true; }
+  if (a === "bdone"){ var b = state.blocks[d.id]; if (b){ b.done = b.done ? 0 : now(); b.ts = now(); fxFrom(el); save(); render(); if (b.done) toast("Block done · +10 XP"); } return true; }
+  if (a === "bdel"){ var bd = state.blocks[d.id]; if (bd && confirm('Delete "' + bd.title + '"?')){ delete state.blocks[d.id]; state.del["blocks:" + d.id] = now(); ui.schForm = null; save(); render(); } return true; }
+  if (a === "bpush"){ var bp = state.blocks[d.id]; if (bp){ bp.date = addDaysKey(bp.date, 1); bp.ts = now(); ui.schForm = null; ui.schDay = bp.date; save(); render(); toast("Moved to " + fmtDate(bp.date, { weekday:"short" })); } return true; }
+  if (a === "bproj"){ ui.schForm = { date:ui.schDay || todayKey(), proj:d.p === "Other" ? "" : d.p }; render(); var c3 = $("blockCard"); if (c3) c3.scrollIntoView({ behavior:"smooth", block:"start" }); return true; }
+  return false;
+}
+
+/* =========================================================================
+   Overlap tab: the whole week on one grid, plus a list of where things meet
+   (clashes, training on heavy days, too many projects in a day, deadlines
+   landing together, blocks left behind).
+   ========================================================================= */
+var OV_PX = 26;   // pixels per hour on the grid
+function lanes(bs){
+  var ends = [], out = {};
+  bs.forEach(function(b){
+    var s = toMin(b.start), i = 0;
+    while (i < ends.length && ends[i] > s) i++;
+    ends[i] = s + (+b.mins||0); out[b.id] = i;
+  });
+  return { lane:out, n:Math.max(1, ends.length) };
+}
+function habitsDue(k){ return habitList().filter(function(h){ return (h.created || "") <= k && onDay(h, k); }).length; }
+function shortTitle(t){ return String(t).replace(/^[^:]+:\s*/, "").replace(/\s*\(.*\)$/, ""); }
+
+function intersections(mon){
+  var out = [], tk = todayKey(), last = {};
+  blockList().forEach(function(b){ var p = b.proj || "Other"; if (!last[p] || b.date > last[p]) last[p] = b.date; });
+  for (var i = 0; i < 7; i++){
+    var k = keyOf(addDays(mon, i)), bs = dayBlocks(k), dn = fmtDate(k, { weekday:"short", day:"numeric" });
+    // clashes
+    for (var a = 0; a < bs.length; a++) for (var c = a+1; c < bs.length; c++){
+      var A = bs[a], B = bs[c], ae = toMin(A.start) + (+A.mins||0);
+      if (toMin(B.start) < ae) out.push({ lvl:"bad", icon:"⚠️", k:k, id:B.id, t:"Clash on " + dn,
+        d:esc(A.title) + " and " + esc(B.title) + " overlap " + B.start + "–" + fromMin(Math.min(ae, toMin(B.start) + (+B.mins||0))) + "." });
+    }
+    var bm = bookedMin(k), tr = trainNames(k), projs = {}, meet = null;
+    bs.forEach(function(b){ projs[b.proj || "Other"] = 1; if (b.kind === "meet") meet = b; });
+    var np = Object.keys(projs).length, hd = habitsDue(k), free = freeGaps(k).reduce(function(s,g){ return s + g[1]-g[0]; }, 0);
+    if (tr.length && bm >= 5*60) out.push({ lvl:"warn", icon:"🥋", k:k, t:"Training + " + hrs(bm) + " of work · " + dn,
+      d:"Train: " + esc(tr.join(", ")) + ". Leave a free gap for it, or move a block." });
+    if (np >= 3) out.push({ lvl:"warn", icon:"🔀", k:k, t:np + " projects in one day · " + dn,
+      d:esc(Object.keys(projs).join(", ")) + ". Switching costs focus; group or move one." });
+    if (meet && bm - (+meet.mins||0) >= 4*60) out.push({ lvl:"info", icon:"🤝", k:k, t:"Meeting day is also heavy · " + dn,
+      d:esc(meet.title) + " plus " + hrs(bm - (+meet.mins||0)) + " of other work." });
+    if (bs.length && hd && free < 60 && k >= tk) out.push({ lvl:"warn", icon:"⭐", k:k, t:"Habits squeezed · " + dn,
+      d:hd + " habit" + (hd === 1 ? "" : "s") + " due and only " + hrs(free) + " free between 7am and 11pm." });
+    var ends = Object.keys(last).filter(function(p){ return last[p] === k; });
+    if (ends.length >= 2) out.push({ lvl:"info", icon:"🏁", k:k, t:ends.length + " deadlines land together · " + dn,
+      d:esc(ends.join(" and ")) + " all finish this day." });
+    bs.forEach(function(b){ if (!b.done && k < tk) out.push({ lvl:"bad", icon:"⏪", k:k, id:b.id, t:"Left behind · " + dn,
+      d:esc(b.title) + " wasn’t ticked. Tap to move it." }); });
+  }
+  return out;
+}
+
+function viewOverlap(){
+  var k = ui.schDay || (ui.schDay = todayKey()), tk = todayKey(), mon = mondayOf(k);
+  var h = '<div class="daynav"><button class="icon" data-act="bweek" data-d="-7" aria-label="Previous week">‹ PREV</button>' +
+    '<strong>WEEK OF ' + esc(fmtDate(keyOf(mon), { day:"numeric", month:"short" }).toUpperCase()) + '</strong>' +
+    '<button class="icon" data-act="bweek" data-d="7" aria-label="Next week">NEXT ›</button></div>';
+
+  // 1. Where things meet
+  var ins = intersections(mon);
+  h += '<div class="card"><h3>Where things meet</h3>';
+  if (!ins.length) h += '<div class="small muted">Nothing overlaps this week. Clean schedule.</div>';
+  var rank = { bad:0, warn:1, info:2 };
+  ins.sort(function(a,b){ return rank[a.lvl] - rank[b.lvl] || (a.k < b.k ? -1 : 1); }).forEach(function(x){
+    h += '<div class="ovitem ' + x.lvl + '" role="button" tabindex="0" data-act="' + (x.id ? "bedit" : "bopen") + '" data-id="' + (x.id || "") + '" data-k="' + x.k + '">' +
+      '<span class="ovico">' + x.icon + '</span><div><div class="ovt">' + x.t + '</div><div class="tiny muted">' + x.d + '</div></div></div>';
+  });
+  h += '</div>';
+
+  // 2. The week on one grid
+  var H0 = SCH_START/60, H1 = SCH_END/60, gh = (H1 - H0)*OV_PX;
+  h += '<div class="card"><h3>The week at a glance</h3><div class="ovgrid">';
+  h += '<div class="ovhrs" style="height:' + gh + 'px;margin-top:46px">';
+  for (var hr = H0; hr < H1; hr += 2) h += '<span style="top:' + (hr-H0)*OV_PX + 'px">' + hr + '</span>';
+  h += '</div>';
+  for (var i = 0; i < 7; i++){
+    var dk = keyOf(addDays(mon, i)), bs = dayBlocks(dk), L = lanes(bs), cl = clashes(dk), tr = trainNames(dk), hd = habitsDue(dk);
+    h += '<div class="ovcol' + (dk === tk ? " today" : "") + (dk === k ? " sel" : "") + '">' +
+      '<button class="ovhead" data-act="bopen" data-k="' + dk + '"><span>' + DOW[parseKey(dk).getDay()].charAt(0) + '</span><b>' + parseKey(dk).getDate() + '</b></button>' +
+      '<div class="ovtags">' + (tr.length ? '<i title="Training" class="ovtr">🥋</i>' : "") + (hd ? '<i title="Habits due">' + hd + '★</i>' : "") + '</div>' +
+      '<div class="ovday" style="height:' + gh + 'px">';
+    for (var g = 2; g < H1 - H0; g += 2) h += '<i class="ovline" style="top:' + g*OV_PX + 'px"></i>';
+    if (dk === tk){ var n = new Date(), nm = n.getHours()*60 + n.getMinutes(); if (nm > SCH_START && nm < SCH_END) h += '<i class="ovnow" style="top:' + (nm - SCH_START)/60*OV_PX + 'px"></i>'; }
+    bs.forEach(function(b){
+      var s = Math.max(SCH_START, toMin(b.start)), e = Math.min(SCH_END, toMin(b.start) + (+b.mins||0)); if (e <= s) return;
+      var w = 100 / L.n;
+      h += '<div class="ovb' + (b.done ? " done" : "") + (cl[b.id] ? " clash" : "") + (b.kind === "meet" ? " meet" : "") + '" data-act="bedit" data-id="' + b.id + '" role="button" tabindex="0" title="' + esc(b.start + " " + b.title) + '" ' +
+        'style="--hc:' + projColor(b.proj) + ';top:' + (s - SCH_START)/60*OV_PX + 'px;height:' + Math.max(12, (e-s)/60*OV_PX - 2) + 'px;left:' + (L.lane[b.id]*w) + '%;width:calc(' + w + '% - 2px)">' +
+        (cl[b.id] ? "" : '<span>' + esc(shortTitle(b.title)) + '</span>') + '</div>';
+    });
+    h += '</div></div>';
+  }
+  h += '</div><div class="tiny muted" style="margin-top:8px">Side-by-side blocks overlap. Dashed red = clash. 🥋 training day · ★ habits due. Tap anything to edit.</div></div>';
+
+  // 3. Projects × days
+  var days = [], projs = {};
+  for (i = 0; i < 7; i++) days.push(keyOf(addDays(mon, i)));
+  days.forEach(function(dk){ dayBlocks(dk).forEach(function(b){ var p = b.proj || "Other"; (projs[p] = projs[p] || {})[dk] = (projs[p][dk] || 0) + (+b.mins||0); }); });
+  var pn = Object.keys(projs);
+  if (pn.length){
+    h += '<div class="card"><h3>Projects by day</h3><div class="tablewrap"><table class="ovmat"><thead><tr><th></th>' +
+      days.map(function(dk){ return '<th' + (dk === tk ? ' class="today"' : "") + '>' + DOW[parseKey(dk).getDay()].charAt(0) + '</th>'; }).join("") + '</tr></thead><tbody>';
+    pn.forEach(function(p){
+      var c = projColor(p === "Other" ? "" : p);
+      h += '<tr><th><i style="background:' + c + '"></i>' + esc(p) + '</th>' + days.map(function(dk){
+        var m = projs[p][dk] || 0, op = m ? Math.round(Math.min(100, 30 + m/240*70)) : 0;
+        return '<td>' + (m ? '<span style="background:color-mix(in srgb,' + c + ' ' + op + '%,transparent)">' + hrs(m) + '</span>' : "") + '</td>';
+      }).join("") + '</tr>';
+    });
+    h += '<tr class="ovtot"><th>Total</th>' + days.map(function(dk){ var m = bookedMin(dk); return '<td>' + (m ? hrs(m) : "") + '</td>'; }).join("") + '</tr>';
+    h += '</tbody></table></div></div>';
+  }
+  return h;
+}
+
 function viewHabits(){
   var tk = todayKey(), hs = habitList();
   var h = '<form class="card row" id="addHabit" autocomplete="off"><input type="text" id="newName" class="grow" placeholder="New habit, e.g. Drink 3 L water" maxlength="80" aria-label="Habit name">' +
@@ -2454,6 +2882,7 @@ document.addEventListener("click", function(e){
   var a = el.dataset.act, d = el.dataset;
   if (a === "done" || a === "habit") fxFrom(el);
   if (a === "tab") return setTab(d.tab);
+  if (a.charAt(0) === "b" && blockClick(a, d, el)) return;
   if (a === "padd"){ addPlate(d.id); return render(); }
   if (a === "pportion"){ plate().items[+d.i].g = +d.g; return render(); }
   if (a === "pdel"){ plate().items.splice(+d.i, 1); return render(); }
@@ -2559,6 +2988,7 @@ function syncHeightFields(){
 
 document.addEventListener("submit", function(e){
   var f = e.target;
+  if (f.id === "blockForm"){ e.preventDefault(); return saveBlockForm(); }
   if (f.id === "addHabit"){
     e.preventDefault();
     var name = $("newName").value.trim(); if (!name) return $("newName").focus();
@@ -2686,6 +3116,7 @@ setInterval(maybeNewDay, 60000);
 window.addEventListener("error", function(e){ if (bridge) try { bridge.postMessage({ type:"log", msg:"js error: " + e.message + " @" + e.lineno }); } catch(x){} });
 if (bridge) try { bridge.postMessage({ type:"log", msg:"boot mode=" + MODE + " http=" + isHttp + " key=" + !!pairKey }); } catch(x){}
 loadLocal();
+seedWeek();
 render();
 syncHeightFields();
 if (MODE === "server") sync();
