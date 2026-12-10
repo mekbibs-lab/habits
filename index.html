@@ -513,6 +513,52 @@ input[type=time]{font:inherit;font-size:16px;padding:7px 9px;border:1px solid va
 .ovmat tbody th i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
 .ovmat td span{display:block;border-radius:4px;color:#fff;font-size:10px;padding:3px 0;font-weight:600}
 .ovmat .ovtot th,.ovmat .ovtot td{color:var(--muted);border-bottom:none;font-weight:600}
+/* Body tab */
+.bgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.bhow{margin-top:10px;padding:10px;border-radius:10px;background:var(--surface-2);font-size:13px;display:grid;gap:5px}
+.brow{display:flex;align-items:center;gap:10px;padding:9px 0;border-top:1px solid var(--border)}
+.brow:first-of-type{border-top:none}
+.bval{font:700 18px var(--mono);margin-top:1px}
+.bspark{width:90px;height:28px;flex:none}
+.bdelta{text-align:right;min-width:74px;font:600 13px var(--mono)}
+.btable{border-collapse:collapse;width:100%;font-size:12px;white-space:nowrap}
+.btable th,.btable td{padding:5px 6px;text-align:right;border-bottom:1px solid var(--border)}
+.btable th:first-child,.btable td:first-child{text-align:left}
+.btable th{color:var(--muted);font-weight:600}
+/* Inbox + quick capture + Focus */
+.ibx{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--border);font-size:15px}
+.ibx .check{width:26px;height:26px}
+.fab{position:fixed;right:calc(16px + env(safe-area-inset-right));bottom:calc(24px + env(safe-area-inset-bottom));z-index:25;width:54px;height:54px;border-radius:50%;border:none;background:#2dd4bf;color:#06201d;font-size:30px;line-height:1;font-weight:300;box-shadow:0 6px 20px rgba(0,0,0,.35);padding:0}
+.fab:hover{background:#5eead4}
+@media (max-width:640px){ .fab{bottom:calc(76px + env(safe-area-inset-bottom))} }
+#capDlg{border:none;border-radius:18px;padding:18px;width:min(92vw,420px);background:#fffaf0;color:#1d2b2f}
+#capDlg::backdrop{background:rgba(6,20,18,.55)}
+#capDlg h3{font:italic 600 20px "New York",Georgia,serif;margin:0 0 4px;color:#1d2b2f;letter-spacing:0;text-transform:none}
+#capDlg textarea{width:100%;min-height:96px;font:inherit;font-size:16px;padding:10px;border:1px solid #e3d8c2;border-radius:10px;background:#fff;color:#1d2b2f;resize:vertical}
+#capDlg button{background:#fff;color:#1d2b2f;border-color:#e3d8c2}
+#capDlg button.primary{background:#0f766e;border-color:#0f766e;color:#fff}
+.hbtn{font:700 11px var(--mono);letter-spacing:.12em;color:#5eead4;border-color:#1f3b38;background:transparent}
+.focus{position:fixed;inset:0;z-index:60;background:radial-gradient(ellipse at 50% 30%,#123a35 0,#071614 70%);color:#f3ede0;display:flex;flex-direction:column;padding:calc(18px + env(safe-area-inset-top)) 22px calc(24px + env(safe-area-inset-bottom));overflow:auto}
+.focus .ftop{display:flex;justify-content:space-between;align-items:center;font:700 11px var(--mono);letter-spacing:.2em;color:#5eead4}
+.focus .ftop button{background:transparent;border:1px solid #1f4a44;color:#cfe9e3;font:600 13px system-ui}
+#focusBody{flex:1;display:flex;flex-direction:column;justify-content:center;max-width:520px;width:100%;margin:0 auto;text-align:center}
+.fkick{font:700 12px var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#7fd3c6}
+.ftitle{font:italic 600 34px/1.15 "New York","Iowan Old Style",Georgia,serif;margin:14px 0 6px}
+.ftitle.small2{font-size:24px}
+.fproj{font-size:14px;font-weight:600}
+.fclock{font:300 68px/1 var(--mono);letter-spacing:-.02em;margin:26px 0 12px;font-variant-numeric:tabular-nums}
+.fsub{color:#9cc3bb;font-size:14px}
+.fbar{height:6px;border-radius:3px;background:#1d3a36;overflow:hidden}
+.fbar i{display:block;height:100%;background:#2dd4bf;border-radius:3px;transition:width 1s linear}
+.fbtns{display:flex;flex-direction:column;gap:10px;margin-top:30px}
+.fbtns button,.fitem{border-radius:14px;padding:14px;font-size:16px;background:transparent;border:1px solid #1f4a44;color:#cfe9e3}
+.fbtns .fmain{background:#2dd4bf;border-color:#2dd4bf;color:#06201d;font-weight:700;display:flex;justify-content:center;gap:8px;align-items:center}
+.fbtns .fmain svg{width:18px;height:18px}
+.fpick{margin-top:28px;display:flex;flex-direction:column;gap:8px}
+.fitem{display:flex;justify-content:space-between;gap:10px;text-align:left;align-items:center}
+.fitem b{color:#2dd4bf;font-size:13px;white-space:nowrap}
+.flate{margin-top:26px;font-size:13px;color:#e8a87c}
+.flink{background:none;border:none;color:#5eead4;text-decoration:underline;padding:0;font-size:13px}
 </style>
 </head>
 <body>
@@ -523,6 +569,7 @@ input[type=time]{font:inherit;font-size:16px;padding:7px 9px;border:1px solid va
       <div class="sub"><i class="led"></i><span id="todayLabel"></span> · <span id="syncLabel"></span></div>
     </div>
     <div class="tools">
+      <button class="hbtn" data-act="focusopen" title="One thing at a time">◎ FOCUS</button>
       <button id="themeBtn" class="ghost hidden" title="Switch theme">Auto</button>
     </div>
   </header>
@@ -548,6 +595,11 @@ input[type=time]{font:inherit;font-size:16px;padding:7px 9px;border:1px solid va
 <dialog id="lvlDlg"><form method="dialog"><div id="lvlBody"></div><button class="primary" style="margin-top:14px;width:100%">Let’s go</button></form></dialog>
 <input type="file" id="importFile" accept="application/json,.json" class="hidden">
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<button class="fab" data-act="capopen" aria-label="Quick capture: add to inbox">+</button>
+<dialog id="capDlg"><form id="capForm" method="dialog"><h3>Brain dump</h3><div style="font-size:13px;color:#6f6656;margin-bottom:10px">Get it out of your head. One thing per line. Plan it later.</div>
+  <textarea id="capIn" maxlength="1200" placeholder="call Luul back&#10;buy tape measure"></textarea>
+  <div class="row" style="justify-content:flex-end;margin-top:10px"><button type="button" data-act="capclose">Cancel</button><button type="submit" class="primary">Save to inbox</button></div></form></dialog>
+<div class="focus hidden" id="focus" role="dialog" aria-label="Focus mode"><div class="ftop"><span>◎ FOCUS</span><button data-act="focusclose">Close</button></div><div id="focusBody"></div></div>
 
 <script>
 (function(){
@@ -583,8 +635,8 @@ var CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
    Every record has a `ts` (last change time). When two copies meet, the newer record wins.
    Deletions are remembered in `del` so they don't come back.
    ========================================================================= */
-var COLLS = ["habits","checkins","food","foodLib","logs","mind","blocks"];
-function blank(){ return { v:2, habits:{}, profile:null, week:null, checkins:{}, food:{}, foodLib:{}, logs:{}, mind:{}, blocks:{}, del:{} }; }
+var COLLS = ["habits","checkins","food","foodLib","logs","mind","blocks","inbox"];
+function blank(){ return { v:2, habits:{}, profile:null, week:null, checkins:{}, food:{}, foodLib:{}, logs:{}, mind:{}, blocks:{}, inbox:{}, del:{} }; }
 function isObj(o){ return o && typeof o === "object" && !Array.isArray(o); }
 function normHabit(h, id, order){
   var done = {};
@@ -622,7 +674,7 @@ function normalize(d){
   else if (isObj(d.habits)) Object.keys(d.habits).forEach(function(id){
     var h = d.habits[id]; if (h && typeof h.name === "string") s.habits[id] = normHabit(h, id, h.order);
   });
-  ["checkins","food","foodLib","logs","mind","blocks"].forEach(function(c){ if (isObj(d[c])) s[c] = JSON.parse(JSON.stringify(d[c])); });
+  ["checkins","food","foodLib","logs","mind","blocks","inbox"].forEach(function(c){ if (isObj(d[c])) s[c] = JSON.parse(JSON.stringify(d[c])); });
   if (isObj(d.profile)) s.profile = d.profile;
   if (isObj(d.week) && Array.isArray(d.week.days)) s.week = d.week;
   if (isObj(d.del)) s.del = d.del;
@@ -1110,6 +1162,7 @@ var TABS = [
   ["train","Train",'<path d="M6 8v8M18 8v8M3 10v4M21 10v4M6 12h12"/>'],
   ["food","Food",'<path d="M7 3v8a2 2 0 0 0 4 0V3M9 11v10M17 3c-2 0-3 3-3 6s1 4 3 4v8"/>'],
   ["progress","Progress",'<path d="M4 19l5-6 4 3 7-9"/>'],
+  ["body","Body",'',''],
   ["plan","Plan",'<path d="M5 4h14v16H5zM9 8h6M9 12h6M9 16h3"/>'],
   ["habits","Habits",'<circle cx="12" cy="12" r="8"/><path d="M8.5 12.5l2.5 2.5 4.5-5"/>'],
   ["week","Week",'',"caltab first"],
@@ -1141,6 +1194,7 @@ function render(){
   else if (ui.tab === "food") h = viewFood();
   else if (ui.tab === "progress") h = viewProgress();
   else if (ui.tab === "plan") h = viewPlan();
+  else if (ui.tab === "body") h = viewBody();
   else h = viewHabits();
   $("main").innerHTML = h;
   bindCharts();
@@ -1223,7 +1277,7 @@ function dayCalc(k, hs, ft, T){
     }
   }
   var c = state.checkins[k];
-  if (c){ if (c.kg != null) add(5, "Weigh-in", "⚖️", "#64748b", c.ts); if (c.front != null || c.mid != null) add(10, "Splits measured", "📏", "#a855f7", c.ts); }
+  if (c){ if (c.kg != null) add(5, "Weigh-in", "⚖️", "#64748b", c.ts); if (c.front != null || c.mid != null) add(10, "Splits measured", "📏", "#a855f7", c.ts); if (MEAS.some(function(m){ return m[0] !== "waist" && c[m[0]] != null; })) add(10, "Body measured", "📐", "#0ea5e9", c.ts); }
   var m = state.mind[k]; if (m) add(5, "Mindset check-in", "🧠", "#22d3ee", m.ts);
   dayBlocks(k).forEach(function(b){ if (b.done) add(10, b.title, "🗓️", projColor(b.proj), b.done); });
   var score = tasks ? done/tasks : 0, perfect = tasks >= 2 && done === tasks;
@@ -2578,7 +2632,7 @@ function blockRow(b, cl, compact){
 function blockForm(){
   var f = ui.schForm; if (!f) return "";
   var b = f.id ? state.blocks[f.id] : null;
-  var v = b || { title:"", proj:f.proj || "", date:f.date, start:f.start || "09:00", mins:f.mins || 60, kind:"work" };
+  var v = b || { title:f.title || "", proj:f.proj || "", date:f.date, start:f.start || "09:00", mins:f.mins || 60, kind:"work" };
   var projs = {}; blockList().forEach(function(x){ if (x.proj) projs[x.proj] = 1; });
   var durs = [15,30,45,60,90,120,150,180,240,300];
   if (durs.indexOf(+v.mins) < 0) durs.push(+v.mins), durs.sort(function(a,b){ return a-b; });
@@ -2648,6 +2702,7 @@ function viewWeek(){
   if (tot) h += '<div class="tiny muted" style="margin:-4px 2px 10px">' + totD + " of " + tot + ' blocks done this week · bar = hours booked (full at 10h)</div>';
 
   h += blockForm();
+  h += inboxCard();
 
   // The chosen day: blocks with free gaps between them
   var bs = dayBlocks(k), cl = clashes(k), gaps = freeGaps(k), free = gaps.reduce(function(s,g){ return s + g[1]-g[0]; }, 0);
@@ -2674,7 +2729,7 @@ function planTodayCard(k){
   var bs = dayBlocks(k); if (!bs.length) return "";
   var cl = clashes(k), d = bs.filter(function(b){ return b.done; }).length;
   return '<div class="card"><div class="row between"><h3 style="margin:0">Time blocks · ' + d + "/" + bs.length + '</h3>' +
-    '<button class="small ghost" data-act="bopen" data-k="' + k + '">Week ›</button></div><div style="margin-top:8px">' +
+    '<span><button class="small ghost" data-act="focusopen">◎ Focus</button><button class="small ghost" data-act="bopen" data-k="' + k + '">Week ›</button></span></div><div style="margin-top:8px">' +
     bs.map(function(b){ return blockRow(b, cl[b.id], true); }).join("") + '</div></div>';
 }
 
@@ -2685,6 +2740,7 @@ function saveBlockForm(){
   var id = (f && f.id) || uid(), old = state.blocks[id] || {};
   state.blocks[id] = { id:id, title:title.slice(0,90), proj:$("bProj").value.trim().slice(0,50), date:date, start:fromMin(toMin(start)),
     mins:+$("bMins").value || 60, kind:$("bKind").value, done:old.done || 0, ts:now() };
+  if (f && f.fromInbox) dropInbox(f.fromInbox);
   ui.schForm = null; ui.schDay = date; save(); render(); toast("Saved");
 }
 
@@ -2814,6 +2870,206 @@ function viewOverlap(){
   return h;
 }
 
+/* =========================================================================
+   Body tab: tape measurements. Saved into state.checkins (by date, in cm),
+   next to weight, so they sync and back up with everything else.
+   ========================================================================= */
+// [field, label, which way is progress: -1 smaller is better, 1 bigger is better, 0 just track]
+var MEAS = [
+  ["neck","Neck",0], ["chest","Chest",1], ["biceps","Biceps (flexed)",1], ["forearm","Forearm",1], ["wrist","Wrist",0],
+  ["belly","Belly (at navel)",-1], ["waist","Waist (narrowest)",-1], ["hips","Hips",-1], ["thigh","Thigh",1], ["calf","Calf",1]
+];
+var MEAS_HOW = {
+  neck:"Just below the Adam’s apple, tape level.", chest:"Across the nipples, arms down, after a normal breath out.",
+  biceps:"Right arm, flexed, at the biggest point.", forearm:"Right arm, biggest point, fist closed.", wrist:"Just above the wrist bone.",
+  belly:"Straight across the belly button, relaxed, after breathing out.", waist:"The narrowest point, usually a little above the belly button.",
+  hips:"Around the widest part of the glutes, feet together.", thigh:"Right leg, halfway between hip and knee, standing.", calf:"Right leg, widest point, standing."
+};
+function measSeries(f){
+  return Object.keys(state.checkins).filter(function(k){ return state.checkins[k][f] != null; }).sort()
+    .map(function(k){ return { k:k, v:+state.checkins[k][f] }; });
+}
+function sparkSVG(s, col){
+  if (s.length < 2) return "";
+  var W = 90, H = 28, vs = s.map(function(x){ return x.v; }), lo = Math.min.apply(null, vs), hi = Math.max.apply(null, vs), r = hi - lo || 1;
+  var pts = s.map(function(x, i){ return (i/(s.length-1)*(W-4)+2).toFixed(1) + "," + (H-3 - (x.v-lo)/r*(H-6)).toFixed(1); });
+  return '<svg class="bspark" viewBox="0 0 ' + W + ' ' + H + '" aria-hidden="true"><polyline points="' + pts.join(" ") + '" fill="none" stroke="' + col + '" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+    '<circle cx="' + pts[pts.length-1].split(",")[0] + '" cy="' + pts[pts.length-1].split(",")[1] + '" r="3" fill="' + col + '"/></svg>';
+}
+function deltaTxt(d, dir){
+  if (d == null || Math.abs(d) < 0.05) return '<span class="muted">±0</span>';
+  var good = dir === 0 ? null : (d*dir > 0), col = good == null ? "var(--muted)" : good ? "var(--good)" : "var(--danger)";
+  var v = imperial() ? round(d/2.54, 1) : round(d, 1);
+  return '<span style="color:' + col + '">' + (d > 0 ? "+" : "") + v + " " + lUnit() + '</span>';
+}
+
+function viewBody(){
+  var tk = todayKey(), h = "";
+  var all = Object.keys(state.checkins).filter(function(k){ var c = state.checkins[k]; return MEAS.some(function(m){ return c[m[0]] != null; }); }).sort();
+  var last = all.length ? all[all.length-1] : null, since = last ? daysBetween(last, tk) : null;
+
+  // Log form
+  h += '<div class="card"><div class="row between"><h3 style="margin:0">Measure</h3>' +
+    '<span class="tiny muted">' + (last ? "Last: " + esc(fmtDate(last)) + (since ? " · " + since + " day" + (since === 1 ? "" : "s") + " ago" : " · today") : "First time? Start here") + '</span></div>' +
+    (since != null && since >= 14 ? '<div class="pill accent" style="margin-top:8px">Time to measure again</div>' : "") +
+    '<form id="bodyForm" autocomplete="off" style="margin-top:10px"><label class="f" style="margin-bottom:8px">Date<input type="date" id="bmDate" value="' + tk + '" max="' + tk + '"></label><div class="bgrid">' +
+    MEAS.map(function(m){
+      var s = measSeries(m[0]), lv = s.length ? s[s.length-1].v : null;
+      return '<label class="f">' + esc(m[1].replace(/ \(.*\)/, "")) + ' (' + lUnit() + ')<input type="number" step="0.1" min="5" max="250" inputmode="decimal" data-meas="' + m[0] + '" placeholder="' + (lv != null ? cmNum(lv) : "") + '"></label>';
+    }).join("") +
+    '</div><div class="row" style="margin-top:12px"><button type="button" class="ghost small" data-act="bmhow">' + (ui.bmHow ? "Hide" : "How to") + ' measure</button><span class="grow"></span><button type="submit" class="primary">Save</button></div></form>' +
+    (ui.bmHow ? '<div class="bhow">' + MEAS.map(function(m){ return '<div><b>' + esc(m[1]) + '</b> ' + esc(MEAS_HOW[m[0]]) + '</div>'; }).join("") +
+      '<div class="muted" style="margin-top:6px">Same time each time: morning, before eating or training. Tape snug, not squeezing. Every 2 weeks is enough.</div></div>' : "") +
+    '</div>';
+
+  if (!all.length) return h + '<div class="card small muted">Your first numbers become your starting line. Each time after, you’ll see how far each one has moved.</div>';
+
+  // Progress per measurement
+  var p = P(), waistS = measSeries("waist"), bellyS = measSeries("belly");
+  var wv = waistS.length ? waistS[waistS.length-1].v : bellyS.length ? bellyS[bellyS.length-1].v : null;
+  if (wv && p && p.heightCm){
+    var r = wv / p.heightCm, ok = r < 0.5;
+    h += '<div class="card tight"><div class="row between"><span class="small">Waist-to-height</span><strong style="color:' + (ok ? "var(--good)" : r < 0.6 ? "var(--f)" : "var(--danger)") + '">' + round(r, 2) + '</strong></div>' +
+      '<div class="tiny muted">Under 0.50 is the healthy zone' + (ok ? ". You’re in it." : ": " + cmOut(wv - p.heightCm*0.5) + " to go.") + '</div></div>';
+  }
+  h += '<div class="card"><h3>Progress</h3><div class="tiny muted" style="margin:-4px 0 8px">Green = moving the right way. Change since first and since last time.</div>';
+  MEAS.forEach(function(m){
+    var s = measSeries(m[0]); if (!s.length) return;
+    var first = s[0], lastV = s[s.length-1], prev = s.length > 1 ? s[s.length-2] : null;
+    var tot = s.length > 1 ? lastV.v - first.v : null, col = tot == null || m[2] === 0 || Math.abs(tot) < 0.05 ? "#8d8a80" : (tot*m[2] > 0 ? "#2fd15d" : "#ff5a3c");
+    h += '<div class="brow"><div class="grow"><div class="small">' + esc(m[1]) + '</div><div class="bval">' + cmOut(lastV.v) + '</div></div>' +
+      sparkSVG(s, col) +
+      '<div class="bdelta"><div>' + (tot == null ? '<span class="muted">start</span>' : deltaTxt(tot, m[2])) + '</div><div class="tiny muted">' + (prev ? "last " + deltaTxt(lastV.v - prev.v, m[2]).replace(/<span[^>]*>|<\/span>/g, "") : esc(fmtDate(first.k))) + '</div></div></div>';
+  });
+  h += '</div>';
+
+  // History
+  var shown = all.slice().reverse().slice(0, ui.bmAll ? 999 : 6), used = MEAS.filter(function(m){ return measSeries(m[0]).length; });
+  h += '<div class="card"><h3>History</h3><div class="tablewrap"><table class="btable"><thead><tr><th>Date</th>' +
+    used.map(function(m){ return '<th>' + esc(m[1].replace(/ \(.*\)/, "")) + '</th>'; }).join("") + '<th></th></tr></thead><tbody>' +
+    shown.map(function(k){ var c = state.checkins[k];
+      return '<tr><td>' + esc(fmtDate(k, { month:"short", day:"numeric" })) + '</td>' + used.map(function(m){ return '<td>' + (c[m[0]] != null ? cmNum(c[m[0]]) : "") + '</td>'; }).join("") +
+        '<td><button class="icon small" data-act="bmdel" data-k="' + k + '" aria-label="Clear measurements for ' + esc(fmtDate(k)) + '">✕</button></td></tr>';
+    }).join("") + '</tbody></table></div>' +
+    (all.length > 6 ? '<button class="ghost small" data-act="bmall">' + (ui.bmAll ? "Show less" : "Show all " + all.length) + '</button>' : "") + '</div>';
+  return h;
+}
+function saveBody(){
+  var k = $("bmDate").value || todayKey(), c = state.checkins[k] ? Object.assign({}, state.checkins[k]) : {}, n = 0;
+  document.querySelectorAll("[data-meas]").forEach(function(inp){ var v = toCm(inp.value); if (v != null && v > 0){ c[inp.dataset.meas] = round(v, 1); n++; } });
+  if (!n) return toast("Enter at least one measurement");
+  c.ts = now(); state.checkins[k] = c; fxFrom($("bodyForm").querySelector('[type="submit"]')); save(); render(); toast("Saved " + n + " measurement" + (n === 1 ? "" : "s"));
+}
+function bodyClick(a, d){
+  if (a === "bmhow"){ ui.bmHow = !ui.bmHow; render(); return true; }
+  if (a === "bmall"){ ui.bmAll = !ui.bmAll; render(); return true; }
+  if (a === "bmdel"){
+    var c = state.checkins[d.k]; if (!c || !confirm("Clear the tape measurements from " + fmtDate(d.k) + "? Weight stays.")) return true;
+    c = Object.assign({}, c); MEAS.forEach(function(m){ delete c[m[0]]; }); c.ts = now();
+    if (Object.keys(c).filter(function(x){ return x !== "ts"; }).length) state.checkins[d.k] = c; else { delete state.checkins[d.k]; state.del["checkins:" + d.k] = now(); }
+    save(); render(); return true;
+  }
+  return false;
+}
+
+/* =========================================================================
+   Inbox (brain dump) + Focus mode
+   Inbox: state.inbox, things you need to do with no time yet. Schedule one
+   into a slot later. Focus: one screen, one thing, a countdown.
+   ========================================================================= */
+function inboxList(){ return Object.keys(state.inbox).map(function(id){ return state.inbox[id]; }).sort(function(a,b){ return (a.created||0) - (b.created||0); }); }
+function addInbox(text){
+  text = String(text || "").trim(); if (!text) return false;
+  text.split(/\n+/).forEach(function(line, i){ line = line.trim(); if (!line) return; var id = uid(); state.inbox[id] = { id:id, text:line.slice(0,120), created:now() + i, ts:now() }; });
+  save(); return true;
+}
+function dropInbox(id){ if (state.inbox[id]){ delete state.inbox[id]; state.del["inbox:" + id] = now(); } }
+
+function inboxCard(){
+  var items = inboxList();
+  return '<div class="card" id="inboxCard"><div class="row between"><h3 style="margin:0">Inbox' + (items.length ? " · " + items.length : "") + '</h3>' +
+    '<button class="small ghost" data-act="focusopen">◎ Focus</button></div>' +
+    '<div class="tiny muted" style="margin:4px 0 8px">Dump it here, plan it later. Tap <b>Plan</b> to give it a time.</div>' +
+    '<form id="inboxForm" class="row" autocomplete="off"><input type="text" id="inboxIn" class="grow" maxlength="120" placeholder="What’s on your mind?"><button type="submit" class="primary">Add</button></form>' +
+    (items.length ? '<div style="margin-top:8px">' + items.map(function(x){
+      return '<div class="ibx"><button class="check" data-act="ibdone" data-id="' + x.id + '" aria-label="Done: ' + esc(x.text) + '">' + CHECK + '</button>' +
+        '<span class="grow">' + esc(x.text) + '</span>' +
+        '<button class="small" data-act="ibplan" data-id="' + x.id + '">Plan</button></div>';
+    }).join("") + '</div>' : '<div class="tiny muted" style="margin-top:8px">Empty. Head clear.</div>') + '</div>';
+}
+
+/* ---------- Quick capture (the floating + on every tab) ---------- */
+function openCapture(){ var d = $("capDlg"); $("capIn").value = ""; if (d.showModal) d.showModal(); else d.setAttribute("open", ""); setTimeout(function(){ $("capIn").focus(); }, 50); }
+
+/* ---------- Focus ---------- */
+var focusTimer = null, wakeLock = null, focusSkip = {};
+function nowMin(){ var n = new Date(); return n.getHours()*60 + n.getMinutes() + n.getSeconds()/60; }
+function focusState(){
+  var tk = todayKey(), nm = nowMin(), bs = dayBlocks(tk).filter(function(b){ return !b.done && !focusSkip[b.id]; });
+  var cur = null, next = null;
+  bs.forEach(function(b){ var s = toMin(b.start), e = s + (+b.mins||0); if (!cur && s <= nm && e > nm) cur = b; else if (!next && s > nm) next = b; });
+  var late = bs.filter(function(b){ return toMin(b.start) + (+b.mins||0) <= nm; });
+  return { cur:cur, next:next, late:late, nm:nm };
+}
+function clockTxt(min){ min = Math.max(0, min); var h = Math.floor(min/60), m = Math.floor(min%60), s = Math.floor((min*60)%60); return (h ? h + ":" + pad(m) : m) + ":" + pad(s); }
+function inTxt(min){ min = Math.round(min); return min < 60 ? min + " min" : Math.floor(min/60) + "h " + (min%60 ? (min%60) + "m" : ""); }
+function renderFocus(){
+  var el = $("focus"); if (!el || el.classList.contains("hidden")) return;
+  var F = focusState(), h = "", ib = inboxList();
+  if (F.cur){
+    var b = F.cur, s = toMin(b.start), e = s + (+b.mins||0), left = e - F.nm, pct = Math.min(100, Math.max(0, (F.nm - s)/(e - s)*100));
+    h += '<div class="fkick">Now · until ' + fromMin(e) + '</div>' +
+      '<div class="ftitle">' + esc(b.title) + '</div>' + (b.proj ? '<div class="fproj" style="color:' + projColor(b.proj) + '">' + esc(b.proj) + '</div>' : "") +
+      '<div class="fclock">' + clockTxt(left) + '</div><div class="fbar"><i style="width:' + pct.toFixed(1) + '%"></i></div>' +
+      '<div class="fbtns"><button class="fmain" data-act="fdone" data-id="' + b.id + '">' + CHECK + ' Done</button>' +
+      '<button data-act="fskip" data-id="' + b.id + '">Skip for now</button></div>';
+  } else {
+    h += '<div class="fkick">' + (F.next ? "Free until " + F.next.start : "Nothing else booked today") + '</div>';
+    if (F.next) h += '<div class="ftitle small2">Next: ' + esc(F.next.title) + '</div><div class="fclock">' + clockTxt(toMin(F.next.start) - F.nm) + '</div><div class="fsub">until it starts</div>';
+    var gap = F.next ? toMin(F.next.start) - F.nm : SCH_END - F.nm;
+    if (ib.length && gap >= 15){
+      var mins = Math.min(30, Math.floor(gap/15)*15);
+      h += '<div class="fpick"><div class="fsub" style="margin-bottom:8px">Pick one thing from your inbox:</div>' +
+        ib.slice(0, 3).map(function(x){ return '<button class="fitem" data-act="fstart" data-id="' + x.id + '" data-m="' + mins + '"><span>' + esc(x.text) + '</span><b>Start ' + mins + ' min ›</b></button>'; }).join("") + '</div>';
+    } else if (!F.next) h += '<div class="fsub" style="margin-top:18px">Rest is part of the plan too.</div>';
+  }
+  if (F.late.length) h += '<div class="flate">' + F.late.length + ' earlier block' + (F.late.length === 1 ? "" : "s") + ' not ticked · <button class="flink" data-act="focusweek">sort them in Week</button></div>';
+  $("focusBody").innerHTML = h;
+}
+function openFocus(){
+  focusSkip = {}; $("focus").classList.remove("hidden"); document.body.style.overflow = "hidden"; renderFocus();
+  clearInterval(focusTimer); focusTimer = setInterval(renderFocus, 1000);
+  try { if (navigator.wakeLock) navigator.wakeLock.request("screen").then(function(l){ wakeLock = l; }).catch(function(){}); } catch(e){}
+}
+function closeFocus(){
+  $("focus").classList.add("hidden"); document.body.style.overflow = ""; clearInterval(focusTimer); focusTimer = null;
+  try { if (wakeLock) wakeLock.release(); } catch(e){} wakeLock = null; render();
+}
+
+function focusClick(a, d, el){
+  if (a === "capopen"){ openCapture(); return true; }
+  if (a === "focusopen"){ openFocus(); return true; }
+  if (a === "focusclose"){ closeFocus(); return true; }
+  if (a === "focusweek"){ closeFocus(); ui.schDay = todayKey(); setTab("week"); return true; }
+  if (a === "fdone"){ var b = state.blocks[d.id]; if (b){ b.done = now(); b.ts = now(); save(); toast("Done · +10 XP"); } renderFocus(); return true; }
+  if (a === "fskip"){ focusSkip[d.id] = 1; renderFocus(); return true; }
+  if (a === "fstart"){
+    var x = state.inbox[d.id]; if (!x) return true;
+    var id = uid(), st = Math.floor(nowMin()/5)*5;
+    state.blocks[id] = { id:id, title:x.text, proj:"", date:todayKey(), start:fromMin(st), mins:+d.m || 30, kind:"work", done:0, ts:now() };
+    dropInbox(d.id); save(); renderFocus(); return true;
+  }
+  if (a === "ibdone"){ var t = state.inbox[d.id]; if (t){ fxFrom(el); dropInbox(d.id); save(); render(); toast("Cleared: " + t.text); } return true; }
+  if (a === "ibplan"){
+    var y = state.inbox[d.id]; if (!y) return true;
+    var k = ui.schDay || todayKey(), g = freeGaps(k)[0];
+    ui.schForm = { date:k, title:y.text, fromInbox:d.id, start:g ? fromMin(g[0]) : null, mins:60 };
+    if (ui.tab !== "week") setTab("week"); else render();
+    var c = $("blockCard"); if (c) c.scrollIntoView({ behavior:"smooth", block:"start" }); return true;
+  }
+  return false;
+}
+
 function viewHabits(){
   var tk = todayKey(), hs = habitList();
   var h = '<form class="card row" id="addHabit" autocomplete="off"><input type="text" id="newName" class="grow" placeholder="New habit, e.g. Drink 3 L water" maxlength="80" aria-label="Habit name">' +
@@ -2882,7 +3138,9 @@ document.addEventListener("click", function(e){
   var a = el.dataset.act, d = el.dataset;
   if (a === "done" || a === "habit") fxFrom(el);
   if (a === "tab") return setTab(d.tab);
-  if (a.charAt(0) === "b" && blockClick(a, d, el)) return;
+  if (a === "capclose"){ $("capDlg").close(); return; }
+  if (focusClick(a, d, el)) return;
+  if (a.charAt(0) === "b" && (blockClick(a, d, el) || bodyClick(a, d))) return;
   if (a === "padd"){ addPlate(d.id); return render(); }
   if (a === "pportion"){ plate().items[+d.i].g = +d.g; return render(); }
   if (a === "pdel"){ plate().items.splice(+d.i, 1); return render(); }
@@ -2938,6 +3196,7 @@ document.addEventListener("click", function(e){
   if (a === "unpair"){ if (confirm("Stop syncing this device with the Mac? Your data stays on the Mac.")){ lsDel(PAIR_KEY); pairKey = null; MODE = "local"; setSync("unpaired"); render(); } return; }
 });
 document.addEventListener("keydown", function(e){
+  if (e.key === "Escape" && !$("focus").classList.contains("hidden")){ closeFocus(); return; }
   if ((e.key === "Enter" || e.key === " ") && e.target.matches('i[data-act="habit"], [role="button"][data-act]')){ e.preventDefault(); e.target.click(); }
   if (e.key === "Enter" && e.target.id === "pairInput"){ e.preventDefault(); tryPair(e.target.value); }
 });
@@ -2989,6 +3248,9 @@ function syncHeightFields(){
 document.addEventListener("submit", function(e){
   var f = e.target;
   if (f.id === "blockForm"){ e.preventDefault(); return saveBlockForm(); }
+  if (f.id === "bodyForm"){ e.preventDefault(); return saveBody(); }
+  if (f.id === "inboxForm"){ e.preventDefault(); if (addInbox($("inboxIn").value)){ render(); var ii = $("inboxIn"); if (ii) ii.focus(); } return; }
+  if (f.id === "capForm"){ e.preventDefault(); var n0 = Object.keys(state.inbox).length; if (addInbox($("capIn").value)){ var n1 = Object.keys(state.inbox).length - n0; $("capDlg").close(); if ($("focus").classList.contains("hidden")) render(); else renderFocus(); toast(n1 + " thing" + (n1 === 1 ? "" : "s") + " in your inbox"); } else $("capDlg").close(); return; }
   if (f.id === "addHabit"){
     e.preventDefault();
     var name = $("newName").value.trim(); if (!name) return $("newName").focus();

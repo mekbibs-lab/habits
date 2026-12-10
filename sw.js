@@ -1,5 +1,5 @@
 // Keeps Habit Tracker working with no internet. Bump VERSION when you upload a new index.html.
-var VERSION = "habits-v3";
+var VERSION = "habits-v5";
 var FILES = ["./", "index.html", "manifest.webmanifest", "apple-touch-icon.png"];
 self.addEventListener("install", function(e){
   e.waitUntil(caches.open(VERSION).then(function(c){ return c.addAll(FILES); }).then(function(){ return self.skipWaiting(); }));
